@@ -1,0 +1,70 @@
+name: ChiikawaTV
+options:
+  bundleIdPrefix: com.sojubada
+  deploymentTarget:
+    tvOS: "16.6"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "3"
+    TVOS_DEPLOYMENT_TARGET: "16.6"
+    ENABLE_BITCODE: "NO"
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGN_IDENTITY: ""
+    MARKETING_VERSION: "2.0.0"
+    CURRENT_PROJECT_VERSION: "2"
+
+targets:
+  # Target 1: Original Korean Version
+  ChiikawaTV:
+    type: application
+    platform: tvOS
+    deploymentTarget: "16.6"
+    sources:
+      - path: Shared
+      - path: OriginalApp
+    info:
+      path: Resources/Original-Info.plist
+      properties:
+        CFBundleDisplayName: Chiikawa TV
+        CFBundleName: ChiikawaTV
+        CFBundleShortVersionString: "2.0.0"
+        CFBundleVersion: "2"
+        LSRequiresIPhoneOS: true
+        UIUserInterfaceStyle: Automatic
+        UIRequiredDeviceCapabilities:
+          - arm64
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sojubada.chiikawatv
+        INFOPLIST_FILE: Resources/Original-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Resources/ChiikawaTV.entitlements
+
+  # Target 2: English Learning Version (Adaptive Algorithm + TTS)
+  ChiikawaTVEnglish:
+    type: application
+    platform: tvOS
+    deploymentTarget: "16.6"
+    sources:
+      - path: Shared
+      - path: EnglishApp
+    info:
+      path: Resources/English-Info.plist
+      properties:
+        CFBundleDisplayName: Chiikawa English
+        CFBundleName: ChiikawaTVEnglish
+        CFBundleShortVersionString: "2.0.0"
+        CFBundleVersion: "2"
+        LSRequiresIPhoneOS: true
+        UIUserInterfaceStyle: Automatic
+        UIRequiredDeviceCapabilities:
+          - arm64
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sojubada.chiikawatv.english
+        INFOPLIST_FILE: Resources/English-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Resources/ChiikawaTV.entitlements
